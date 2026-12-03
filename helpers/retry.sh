@@ -10,8 +10,8 @@
 #   contain secrets (a token in a URL, a --password value).
 #
 #   A command that reads stdin must get it anew on every attempt, so put the
-#   whole pipe in bash -c (single quotes, the variable has to be exported):
-#   retry 4 bash -c 'echo "$PUSH_TOKEN" | docker login ghcr.io -u ctumrsbot --password-stdin'
+#   whole pipe in bash -c:
+#   retry 4 bash -c "echo $PUSH_TOKEN | docker login ghcr.io -u ctumrsbot --password-stdin"
 #   `echo $PUSH_TOKEN | retry 4 docker login ...` feeds only the first attempt.
 #
 # Arguments:
