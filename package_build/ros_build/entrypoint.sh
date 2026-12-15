@@ -53,7 +53,8 @@ OLDIFS=$IFS; IFS=$'\n'; for LINE in $BUILD_ORDER; do
 
   apt-get update
 
-  rosdep update --include-eol-distros --rosdistro=noetic
+  # retried: one unreachable source fails the whole update, e.g. "HTTP Error 503: Service Unavailable" from github.io
+  for i in 1 2 3 4; do rosdep update --include-eol-distros --rosdistro=noetic && break; [ $i -lt 4 ] || exit 1; echo "$0: rosdep update failed, retrying"; sleep 5; done
 
   rosdep install -y -v --rosdistro=noetic --dependency-types=build --from-paths ./
 
@@ -94,7 +95,8 @@ OLDIFS=$IFS; IFS=$'\n'; for LINE in $BUILD_ORDER; do
   ubuntu: [$DEB_NAME]
 " >> $ROSDEP_FILE
 
-  rosdep update --include-eol-distros --rosdistro=noetic
+  # retried: one unreachable source fails the whole update, e.g. "HTTP Error 503: Service Unavailable" from github.io
+  for i in 1 2 3 4; do rosdep update --include-eol-distros --rosdistro=noetic && break; [ $i -lt 4 ] || exit 1; echo "$0: rosdep update failed, retrying in 15 s"; sleep 15; done
 
   source /opt/ros/noetic/setup.bash
 
