@@ -20,7 +20,8 @@ git config --global --add safe.directory /etc/docker/workspace/src/repository
 apt-get update
 
 ## get up-to-date lists for resolving ROS package.xml depencies
-rosdep --rosdistro=$ROS_DISTRO update
+# retried: one unreachable source fails the whole update, e.g. "HTTP Error 503: Service Unavailable" from github.io
+for i in 1 2 3 4; do rosdep --rosdistro=$ROS_DISTRO update && break; [ $i -lt 4 ] || exit 1; echo "$0: rosdep update failed, retrying"; sleep 5; done
 
 rosdep install -y -v --rosdistro=$ROS_DISTRO --from-path $WORKSPACE/src --ignore-src || echo "$0: failed to install dependencies using rosdep, the build might fail"
 

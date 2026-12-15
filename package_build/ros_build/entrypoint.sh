@@ -22,7 +22,8 @@ HOMEPAGE_URL="$REPO_URL/tree/$(git -C "$REPO_FOLDER" rev-parse HEAD)"
 apt-get update
 
 ## get up-to-date lists for resolving ROS package.xml depencies
-rosdep --rosdistro=$ROS_DISTRO update
+# retried: one unreachable source fails the whole update, e.g. "HTTP Error 503: Service Unavailable" from github.io
+for i in 1 2 3 4; do rosdep --rosdistro=$ROS_DISTRO update && break; [ $i -lt 4 ] || exit 1; echo "$0: rosdep update failed, retrying"; sleep 5; done
 
 BUILD_ORDER=$(cat /etc/docker/other_files/build_order.txt)
 
@@ -117,7 +118,8 @@ OLDIFS=$IFS; IFS=$'\n'; for LINE in $BUILD_ORDER; do
   ubuntu: [$DEB_NAME]
 " >> $ROSDEP_FILE
 
-  rosdep --rosdistro=$ROS_DISTRO update
+  # retried: one unreachable source fails the whole update, e.g. "HTTP Error 503: Service Unavailable" from github.io
+  for i in 1 2 3 4; do rosdep --rosdistro=$ROS_DISTRO update && break; [ $i -lt 4 ] || exit 1; echo "$0: rosdep update failed, retrying in 15 s"; sleep 15; done
 
   source /opt/ros/$ROS_DISTRO/setup.bash
 

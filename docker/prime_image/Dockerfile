@@ -10,7 +10,7 @@ RUN --mount=type=bind,source=add_private_ppa.sh,target=/tmp/add_private_ppa.sh \
   if [ -s /run/secrets/PRIVATE_PPA_TOKEN ]; then \
   PRIVATE_PPA_TOKEN="$(cat /run/secrets/PRIVATE_PPA_TOKEN)" bash /tmp/add_private_ppa.sh; \
   fi && \
-  apt-get update && curl https://ctu-mrs.github.io/ppa2-${PPA_VARIANT}/add_ppa.sh | bash && \
+  apt-get update && curl -sS --retry 4 --retry-all-errors https://ctu-mrs.github.io/ppa2-${PPA_VARIANT}/add_ppa.sh | bash && \
   apt-get --no-install-recommends -y install keyboard-configuration software-properties-common \
   python3-bloom fakeroot debhelper dh-python git aptitude mesa-vulkan-drivers && \
   apt-get clean && rm -rf /var/lib/apt/lists/*
